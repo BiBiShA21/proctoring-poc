@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Edge Proctor — Real-Time Client-Side Proctoring POC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="scanline-overlay" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot" id="brandDot"></span>
+      <span class="brand-name">EDGE PROCTOR</span>
+      <span class="brand-tag">client-side monitoring</span>
+    </div>
+    <div class="status-pill" id="modelStatus">
+      <span class="status-dot"></span>
+      <span id="modelStatusText">Loading model…</span>
+    </div>
+  </header>
+
+  <main class="layout">
+
+    <section class="stage">
+      <div class="video-wrap">
+        <video id="webcam" autoplay playsinline muted></video>
+        <canvas id="overlay"></canvas>
+
+        <div class="alert-banner" id="alertBanner">
+          <span id="alertBannerText"></span>
+        </div>
+
+        <div class="hud hud-top-left">
+          <div class="hud-row">
+            <span class="hud-label">FACES</span>
+            <span class="hud-value" id="faceCount">–</span>
+          </div>
+          <div class="hud-row">
+            <span class="hud-label">GAZE</span>
+            <span class="hud-value" id="gazeState">–</span>
+          </div>
+        </div>
+
+        <div class="hud hud-top-right">
+          <span class="rec-dot"></span> LIVE
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="startBtn" class="btn btn-primary">Start Session</button>
+        <button id="stopBtn" class="btn btn-ghost" disabled>Stop Session</button>
+        <div class="threshold-control">
+          <label for="gazeThreshold">Away threshold</label>
+          <input type="range" id="gazeThreshold" min="2" max="15" step="1" value="5" />
+          <span id="gazeThresholdVal">5s</span>
+        </div>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <div class="panel">
+        <h2 class="panel-title">Session Integrity</h2>
+        <div class="integrity-score">
+          <span class="integrity-number" id="integrityScore">100</span>
+          <span class="integrity-max">/100</span>
+        </div>
+        <p class="integrity-caption">Deducted per flagged violation. For demo calibration only — not a certified proctoring score.</p>
+      </div>
+
+      <div class="panel">
+        <h2 class="panel-title">Attention Timeline</h2>
+        <div class="timeline-wrap">
+          <canvas id="timeline" height="70"></canvas>
+        </div>
+        <div class="timeline-legend">
+          <span><i class="dot ok"></i> Focused</span>
+          <span><i class="dot warn"></i> Looking away</span>
+          <span><i class="dot bad"></i> Multiple faces</span>
+        </div>
+      </div>
+
+      <div class="panel panel-grow">
+        <h2 class="panel-title">Event Log</h2>
+        <div class="event-log" id="eventLog">
+          <p class="event-empty">No events yet. Start a session to begin monitoring.</p>
+        </div>
+      </div>
+    </aside>
+
+  </main>
+
+  <footer class="footer-note">
+    All inference runs locally in your browser via MediaPipe WASM/GPU — no video frame ever leaves this device.
+  </footer>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
