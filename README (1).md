@@ -6,8 +6,6 @@ user's browser via **MediaPipe Tasks Vision (WASM/GPU)** — no video frame is e
 uploaded to a server, which keeps latency low and avoids any server-side compute or
 privacy/compliance overhead.
 
-**[Live demo GIF / screenshot here]**
-
 ## Why MediaPipe over raw OpenCV.js
 
 MediaPipe's `FaceLandmarker` task gives us, in a single model pass, everything both
